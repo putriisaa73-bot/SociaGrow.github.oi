@@ -1,0 +1,3942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SociaGrow — Agensi Pemasaran Media Sosial Modern</title>
+    <meta name="description" content="SociaGrow membantu bisnis berkembang melalui strategi pemasaran media sosial yang terukur, kreatif, dan berdampak nyata.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Prevent Flash of Wrong Theme on Load -->
+    <script>
+        (function() {
+            try {
+                const savedTheme = localStorage.getItem('sociagrow-theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                console.error('Theme initialization error:', e);
+            }
+        })();
+    </script>
+
+    <!-- =========================================================
+         PURE CSS DESIGN SYSTEM (NEO-BRUTALISM + GLASSMORPHISM)
+         ========================================================= -->
+    <style>
+        /* 1. DESIGN TOKENS & VARIABLES */
+        :root {
+            --bg-main: #F6F5F0;         /* Soft Chalk */
+            --bg-surface: #FFFFFF;
+            --bg-subtle: rgba(255, 255, 255, 0.65);
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --bg-input: #F6F5F0;
+            --text-main: #1A1A1F;       /* Charcoal Black */
+            --text-muted: rgba(26, 26, 31, 0.74);
+            --text-faint: rgba(26, 26, 31, 0.55);
+            --border-color: #1A1A1F;
+            --border-subtle: rgba(26, 26, 31, 0.14);
+
+            --cobalt: #2446FF;          /* Electric Cobalt Blue */
+            --cobalt-dark: #1A34CC;
+            --marigold: #FFB302;        /* Warm Marigold */
+            --marigold-hover: #F59E0B;
+            --emerald: #34D399;
+            --rose: #FB7185;
+            --wa-green: #25D366;
+            --wa-green-hover: #20BD5A;
+            --charcoal: #1A1A1F;
+            --white: #FFFFFF;
+
+            --shadow-hard: 5px 5px 0px 0px #1A1A1F;
+            --shadow-hard-sm: 3px 3px 0px 0px #1A1A1F;
+            --shadow-hard-lg: 8px 8px 0px 0px #1A1A1F;
+            --shadow-card: 5px 5px 0px 0px #1A1A1F;
+            --shadow-card-alt: 5px 5px 0px 0px #1A1A1F;
+            --shadow-soft: 0 20px 40px -15px rgba(26, 26, 31, 0.14);
+
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-full: 9999px;
+            --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Dark Mode Tokens */
+        html.dark {
+            --bg-main: #101218;
+            --bg-surface: #191C26;
+            --bg-subtle: rgba(25, 28, 38, 0.45);
+            --bg-glass: rgba(16, 18, 24, 0.86);
+            --bg-input: #101218;
+            --text-main: #F6F5F0;
+            --text-muted: rgba(246, 245, 240, 0.76);
+            --text-faint: rgba(246, 245, 240, 0.55);
+            --border-color: rgba(246, 245, 240, 0.32);
+            --border-subtle: rgba(246, 245, 240, 0.14);
+
+            --shadow-card: 5px 5px 0px 0px #2446FF;
+            --shadow-card-alt: 5px 5px 0px 0px #FFB302;
+            --shadow-soft: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+        }
+
+        /* 2. BASE & RESET */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        ::selection {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container { padding: 0 1.5rem; }
+        }
+        @media (min-width: 1024px) {
+            .container { padding: 0 2rem; }
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        /* 3. KEYFRAME ANIMATIONS & SCROLL REVEAL */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(3deg); }
+            50% { transform: translateY(8px) rotate(-2deg); }
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes pingAnim {
+            75%, 100% { transform: scale(2); opacity: 0; }
+        }
+
+        @keyframes pulseAnim {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+
+        @keyframes bounceDot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.08s; }
+        .delay-2 { transition-delay: 0.15s; }
+        .delay-3 { transition-delay: 0.22s; }
+
+        /* 4. SHARED UI COMPONENTS (BUTTONS, BADGES, TYPOGRAPHY) */
+        .section-pill {
+            display: inline-block;
+            padding: 0.375rem 0.9rem;
+            border-radius: var(--radius-md);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard-sm);
+            margin-bottom: 1rem;
+        }
+
+        .section-pill--cobalt {
+            background-color: var(--cobalt);
+            color: var(--white);
+        }
+
+        .section-pill--marigold {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(1.875rem, 3.8vw, 3rem);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+        }
+
+        .section-subtitle {
+            margin-top: 1rem;
+            font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--charcoal);
+            cursor: pointer;
+            transition: transform var(--transition), background-color var(--transition), color var(--transition), box-shadow var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+        }
+
+        .btn--marigold {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .btn--marigold:hover {
+            background-color: var(--marigold-hover);
+        }
+
+        .btn--surface {
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            border-color: var(--border-color);
+            box-shadow: var(--shadow-card);
+        }
+
+        .btn--surface:hover {
+            background-color: var(--cobalt);
+            color: var(--white);
+            border-color: var(--charcoal);
+        }
+
+        .btn--wa {
+            background-color: var(--wa-green);
+            color: var(--charcoal);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .btn--wa:hover {
+            background-color: var(--wa-green-hover);
+        }
+
+        .btn--lg {
+            padding: 1rem 1.75rem;
+            font-size: 1rem;
+        }
+
+        .btn--md {
+            padding: 0.85rem 1.4rem;
+            font-size: 0.875rem;
+        }
+
+        .btn--sm {
+            padding: 0.6rem 1.25rem;
+            font-size: 0.875rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-hard-sm);
+        }
+
+        .btn--full {
+            width: 100%;
+        }
+
+        /* 5. TOAST NOTIFICATION */
+        .toast-container {
+            position: fixed;
+            bottom: 6rem;
+            right: 1.25rem;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            pointer-events: none;
+            max-width: 24rem;
+            width: calc(100% - 2.5rem);
+        }
+
+        .toast {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--charcoal);
+            transform: translateY(16px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .toast--info { background-color: var(--marigold); }
+        .toast--success { background-color: var(--emerald); }
+
+        .toast.is-visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast__close {
+            flex-shrink: 0;
+            width: 1.6rem;
+            height: 1.6rem;
+            border-radius: 0.5rem;
+            border: none;
+            background: rgba(26, 26, 31, 0.14);
+            color: var(--charcoal);
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toast__close:hover {
+            background: rgba(26, 26, 31, 0.25);
+        }
+
+        /* 6. HEADER & NAVIGATION */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            width: 100%;
+            background-color: rgba(36, 70, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--charcoal);
+        }
+
+        html.dark .site-header {
+            background-color: rgba(36, 70, 255, 0.9);
+            border-bottom-color: rgba(246, 245, 240, 0.25);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 5rem;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        .brand-logo__mark {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: var(--radius-md);
+            background-color: var(--marigold);
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--charcoal);
+            transition: transform 0.2s ease;
+        }
+
+        .brand-logo:hover .brand-logo__mark {
+            transform: rotate(-6deg);
+        }
+
+        .brand-logo__text {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: var(--white);
+        }
+
+        .brand-logo__text span {
+            color: var(--marigold);
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .desktop-nav a {
+            padding: 0.5rem 0;
+            transition: color 0.2s ease;
+        }
+
+        .desktop-nav a:hover {
+            color: var(--marigold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .icon-btn {
+            padding: 0.625rem;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .icon-btn:active {
+            transform: translateY(2px);
+        }
+
+        .theme-toggle {
+            background-color: rgba(255, 255, 255, 0.16);
+            color: var(--white);
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.26);
+        }
+
+        html.dark .theme-toggle {
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .icon-sun { display: none; color: var(--marigold); }
+        .icon-moon { display: block; color: var(--white); }
+        html.dark .icon-sun { display: block; }
+        html.dark .icon-moon { display: none; }
+
+        .header-cta {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+        }
+
+        .mobile-menu {
+            background-color: var(--bg-main);
+            border-top: 2px solid var(--border-color);
+            padding: 1rem 1rem 1.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .mobile-menu__links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .mobile-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--text-main);
+            transition: background-color 0.2s ease;
+        }
+
+        .mobile-link:hover {
+            background-color: rgba(255, 179, 2, 0.2);
+        }
+
+        .mobile-menu__cta {
+            margin-top: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .header-cta { display: inline-flex; }
+        }
+
+        @media (min-width: 1024px) {
+            .desktop-nav { display: flex; }
+            .mobile-menu-btn, .mobile-menu { display: none !important; }
+        }
+
+        /* 7. HERO SECTION */
+        .hero {
+            position: relative;
+            padding: 3rem 0 5rem;
+            overflow: hidden;
+        }
+
+        @media (min-width: 1024px) {
+            .hero { padding: 5rem 0 7rem; }
+        }
+
+        .hero-blob {
+            pointer-events: none;
+            position: absolute;
+            border-radius: var(--radius-full);
+            filter: blur(64px);
+        }
+
+        .hero-blob--top {
+            top: -6rem;
+            right: -6rem;
+            width: 24rem;
+            height: 24rem;
+            background: rgba(36, 70, 255, 0.12);
+        }
+
+        .hero-blob--bottom {
+            bottom: 0;
+            left: -6rem;
+            width: 20rem;
+            height: 20rem;
+            background: rgba(255, 179, 2, 0.16);
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            align-items: flex-start;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard-sm);
+            transition: transform 0.2s ease;
+            cursor: default;
+        }
+
+        html.dark .hero-badge {
+            box-shadow: 3px 3px 0px 0px var(--marigold);
+        }
+
+        .hero-badge:hover {
+            transform: rotate(-2deg);
+        }
+
+        .ping-dot {
+            position: relative;
+            display: flex;
+            width: 0.75rem;
+            height: 0.75rem;
+        }
+
+        .ping-dot__ring {
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-full);
+            background-color: var(--cobalt);
+            opacity: 0.75;
+            animation: pingAnim 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .ping-dot__core {
+            position: relative;
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: var(--radius-full);
+            background-color: var(--cobalt);
+        }
+
+        .hero-badge__text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.25rem, 5vw, 3.75rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        .highlight-box {
+            display: inline-block;
+            padding: 0.1rem 0.55rem;
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            border: 2px solid var(--charcoal);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-hard-sm);
+            transform: rotate(-1deg);
+        }
+
+        .hero-desc {
+            font-size: clamp(1rem, 1.5vw, 1.125rem);
+            color: var(--text-muted);
+            max-width: 36rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            .hero-actions {
+                flex-direction: row;
+                width: auto;
+            }
+        }
+
+        .social-proof {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.25rem;
+            padding-top: 0.5rem;
+        }
+
+        .avatar-stack {
+            display: flex;
+        }
+
+        .avatar-stack > * {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            border: 2px solid var(--charcoal);
+            margin-left: -0.75rem;
+        }
+
+        html.dark .avatar-stack > * {
+            border-color: #F6F5F0;
+        }
+
+        .avatar-stack > *:first-child {
+            margin-left: 0;
+        }
+
+        .avatar-count {
+            background-color: var(--cobalt);
+            color: var(--white);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .proof-stars {
+            color: var(--marigold);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .proof-rating {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--text-main);
+        }
+
+        .proof-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Hero Right Visual Collage */
+        .hero-visual {
+            position: relative;
+            max-width: 34rem;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-visual { max-width: none; }
+        }
+
+        .hero-frame {
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-surface);
+            padding: 0.625rem;
+            box-shadow: var(--shadow-hard-lg);
+        }
+
+        html.dark .hero-frame {
+            box-shadow: 8px 8px 0px 0px var(--cobalt);
+        }
+
+        .hero-frame__inner {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+        }
+
+        .hero-frame__img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .hero-frame__inner:hover .hero-frame__img {
+            transform: scale(1.05);
+        }
+
+        .glass-metric {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        @media (min-width: 640px) {
+            .glass-metric {
+                right: auto;
+                width: 18rem;
+            }
+        }
+
+        .glass-metric__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+
+        .glass-metric__label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--cobalt);
+        }
+
+        html.dark .glass-metric__label {
+            color: var(--marigold);
+        }
+
+        .glass-metric__badge {
+            padding: 0.125rem 0.5rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            border-radius: var(--radius-full);
+            background-color: var(--emerald);
+            color: var(--charcoal);
+            border: 1px solid var(--charcoal);
+        }
+
+        .glass-metric__value {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 0.5rem;
+            border-radius: var(--radius-full);
+            background-color: var(--border-subtle);
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 80%;
+            height: 100%;
+            border-radius: var(--radius-full);
+            background-color: var(--cobalt);
+        }
+
+        html.dark .progress-fill {
+            background-color: var(--marigold);
+        }
+
+        .floating-sticker {
+            display: none;
+            position: absolute;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid var(--charcoal);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .floating-sticker:hover {
+            transform: scale(1.06);
+        }
+
+        @media (min-width: 640px) {
+            .floating-sticker { display: flex; }
+        }
+
+        .floating-sticker--tr {
+            top: -1.25rem;
+            right: -1rem;
+            padding: 0.625rem 1rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            box-shadow: var(--shadow-hard);
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        .floating-sticker--tl {
+            top: 3rem;
+            left: -1.25rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: var(--radius-md);
+            background-color: var(--cobalt);
+            color: var(--white);
+            box-shadow: var(--shadow-hard-sm);
+            animation: floatReverse 5s ease-in-out infinite;
+        }
+
+        .sticker-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.85rem;
+            line-height: 1.2;
+        }
+
+        .sticker-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            opacity: 0.82;
+        }
+
+        /* 8. MARQUEE BANNER */
+        .marquee-band {
+            width: 100%;
+            background-color: var(--charcoal);
+            color: #F6F5F0;
+            border-top: 2px solid var(--charcoal);
+            border-bottom: 2px solid var(--charcoal);
+            padding: 0.875rem 0;
+            overflow: hidden;
+        }
+
+        html.dark .marquee-band {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+        }
+
+        .marquee-track {
+            display: flex;
+            white-space: nowrap;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            animation: marqueeScroll 26s linear infinite;
+        }
+
+        .marquee-track span {
+            margin: 0 1.5rem;
+        }
+
+        .marquee-accent {
+            color: var(--marigold);
+        }
+
+        html.dark .marquee-accent {
+            color: var(--cobalt);
+        }
+
+        /* 9. PLATFORM MEDIA SOSIAL */
+        .platforms-section {
+            padding: 3.5rem 0;
+            background-color: var(--bg-subtle);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-header-center {
+            text-align: center;
+            max-width: 42rem;
+            margin: 0 auto 2.5rem;
+        }
+
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .platforms-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .platforms-grid { grid-template-columns: repeat(6, 1fr); }
+        }
+
+        .platform-card {
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .platform-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: transform 0.25s ease;
+        }
+
+        .platform-card:hover .platform-icon {
+            transform: scale(1.1);
+        }
+
+        .platform-icon--ig { background: linear-gradient(45deg, #FBBF24, #EC4899, #9333EA); }
+        .platform-icon--tt { background-color: var(--charcoal); }
+        .platform-icon--fb { background-color: #1877F2; }
+        .platform-icon--yt { background-color: #FF0000; }
+        .platform-icon--li { background-color: #0A66C2; }
+        .platform-icon--wa { background-color: var(--wa-green); }
+
+        .platform-name {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .platform-sub {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* 10. LAYANAN UTAMA */
+        .section-pad {
+            padding: 5rem 0;
+        }
+
+        @media (min-width: 1024px) {
+            .section-pad { padding: 7rem 0; }
+        }
+
+        .section-header-left {
+            max-width: 42rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .service-card {
+            padding: 1.25rem;
+            border-radius: var(--radius-xl);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:nth-child(even) {
+            box-shadow: var(--shadow-card-alt);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-media {
+            position: relative;
+            height: 10rem;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 2px solid var(--charcoal);
+            margin-bottom: 1.25rem;
+        }
+
+        .service-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-media img {
+            transform: scale(1.06);
+        }
+
+        .service-badge-icon {
+            position: absolute;
+            top: 0.625rem;
+            left: 0.625rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease;
+        }
+
+        .service-card:hover .service-badge-icon {
+            transform: rotate(6deg);
+        }
+
+        .bg-marigold { background-color: var(--marigold); color: var(--charcoal); }
+        .bg-cobalt { background-color: var(--cobalt); color: var(--white); }
+        .bg-emerald { background-color: var(--emerald); color: var(--charcoal); }
+        .bg-rose { background-color: var(--rose); color: var(--charcoal); }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 0.7rem;
+            line-height: 1.3;
+        }
+
+        .service-card p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .service-footer {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.78rem;
+            color: var(--cobalt);
+        }
+
+        html.dark .service-footer {
+            color: var(--marigold);
+        }
+
+        .service-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .service-card:hover .service-arrow {
+            transform: translateX(4px);
+        }
+
+        /* 11. UNGGULAN (COBALT FEATURE SECTION) */
+        .highlights-section {
+            position: relative;
+            padding: 5rem 0;
+            background-color: var(--cobalt);
+            color: var(--white);
+            border-top: 2px solid var(--charcoal);
+            border-bottom: 2px solid var(--charcoal);
+            overflow: hidden;
+        }
+
+        .dot-pattern {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .highlights-grid {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .highlights-grid { grid-template-columns: 5fr 7fr; }
+        }
+
+        .highlights-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(1.875rem, 3.8vw, 3rem);
+            line-height: 1.15;
+            color: var(--white);
+        }
+
+        .highlights-desc {
+            margin-top: 1.25rem;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 1.05rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            background-color: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard-sm);
+        }
+
+        .stat-box__num {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(1.85rem, 3vw, 2.25rem);
+            color: var(--marigold);
+            line-height: 1.1;
+        }
+
+        .stat-box__label {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 0.3rem;
+        }
+
+        .highlight-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .highlight-cards { grid-template-columns: repeat(2, 1fr); }
+            .highlight-card--offset { transform: translateY(1rem); }
+        }
+
+        .highlight-card {
+            padding: 1.5rem;
+            border-radius: var(--radius-xl);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard);
+        }
+
+        html.dark .highlight-card {
+            background-color: var(--bg-surface);
+        }
+
+        .highlight-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: var(--radius-md);
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            font-family: var(--font-display);
+            font-weight: 800;
+            border: 2px solid var(--charcoal);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-card h3 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-card p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* 12. BENEFIT PRODUK */
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .benefit-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .benefit-visual {
+            position: relative;
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-surface);
+            padding: 0.625rem;
+            box-shadow: var(--shadow-hard-lg);
+            order: 2;
+        }
+
+        html.dark .benefit-visual {
+            box-shadow: 8px 8px 0px 0px var(--marigold);
+        }
+
+        .benefit-visual img {
+            width: 100%;
+            height: 22rem;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+        }
+
+        @media (min-width: 640px) {
+            .benefit-visual img { height: 26rem; }
+        }
+
+        .benefit-glass-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .benefit-glass-badge__label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .benefit-glass-badge__val {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--cobalt);
+        }
+
+        html.dark .benefit-glass-badge__val {
+            color: var(--marigold);
+        }
+
+        .benefit-content {
+            order: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 1024px) {
+            .benefit-visual { order: 1; }
+            .benefit-content { order: 2; }
+        }
+
+        .benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-top: 0.5rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard-sm);
+            transition: transform 0.2s ease;
+        }
+
+        .benefit-item:hover {
+            transform: translateX(4px);
+        }
+
+        .benefit-item__icon {
+            flex-shrink: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .benefit-item h3 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.05rem;
+            line-height: 1.3;
+        }
+
+        .benefit-item p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* 13. PORTOFOLIO (ASYMMETRIC 12-COLUMN GRID) */
+        .portfolio-section {
+            padding: 5rem 0;
+            background-color: var(--bg-subtle);
+            border-top: 2px solid var(--border-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        @media (min-width: 1024px) {
+            .portfolio-section { padding: 7rem 0; }
+        }
+
+        .portfolio-top {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .portfolio-top {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.625rem;
+        }
+
+        .filter-btn {
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-md);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: rgba(255, 179, 2, 0.28);
+        }
+
+        .filter-btn.is-active {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            border-color: var(--charcoal);
+            box-shadow: var(--shadow-hard-sm);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(12, 1fr);
+                gap: 2rem;
+            }
+            .col-span-7 { grid-column: span 7; }
+            .col-span-5 { grid-column: span 5; }
+        }
+
+        .portfolio-card {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            background-color: var(--charcoal);
+            min-height: 360px;
+        }
+
+        .portfolio-card--alt {
+            box-shadow: var(--shadow-card-alt);
+        }
+
+        @media (min-width: 640px) {
+            .portfolio-card { min-height: 410px; }
+        }
+
+        .portfolio-card__img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .portfolio-card:hover .portfolio-card__img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-tags {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            z-index: 2;
+        }
+
+        .tag-pill {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.75rem;
+            border: 2px solid var(--charcoal);
+        }
+
+        .tag-pill--white {
+            background-color: rgba(255, 255, 255, 0.92);
+            color: var(--charcoal);
+            font-weight: 700;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            left: 1rem;
+            right: 1rem;
+            bottom: 1rem;
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            z-index: 2;
+        }
+
+        .portfolio-overlay h3 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.25rem;
+            line-height: 1.25;
+        }
+
+        .portfolio-overlay p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        .portfolio-action {
+            flex-shrink: 0;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: var(--radius-md);
+            background-color: var(--cobalt);
+            color: var(--white);
+            border: 2px solid var(--charcoal);
+            font-size: 1.15rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .portfolio-action:hover {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+        }
+
+        /* 14. PAKET HARGA (PRICING) */
+        .billing-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            padding: 0.375rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard-sm);
+        }
+
+        .billing-btn {
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-md);
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .billing-btn:hover {
+            background-color: rgba(255, 179, 2, 0.2);
+        }
+
+        .billing-btn.is-active {
+            background-color: var(--cobalt);
+            color: var(--white);
+        }
+
+        .discount-pill {
+            padding: 0.15rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            border-radius: var(--radius-full);
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            border: 1px solid var(--charcoal);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        @media (min-width: 1024px) {
+            .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .pricing-card {
+            position: relative;
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pricing-card--popular {
+            background-color: var(--cobalt);
+            color: var(--white);
+            border-color: var(--charcoal);
+            box-shadow: var(--shadow-hard-lg);
+        }
+
+        @media (min-width: 1024px) {
+            .pricing-card--popular { transform: translateY(-1rem); }
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -1rem;
+            right: 1.5rem;
+            padding: 0.35rem 1rem;
+            border-radius: var(--radius-full);
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard-sm);
+            transform: rotate(2deg);
+        }
+
+        .pricing-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-head h3 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .pricing-tag {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .pricing-card--popular .pricing-tag {
+            background-color: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.35);
+            color: var(--white);
+        }
+
+        .pricing-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card--popular .pricing-desc {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .pricing-price {
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px dashed var(--border-subtle);
+        }
+
+        .pricing-card--popular .pricing-price {
+            border-bottom-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .price-amount {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 2.25rem;
+        }
+
+        .pricing-card--popular .price-amount {
+            color: var(--marigold);
+        }
+
+        .price-period {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-card--popular .price-period {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .pricing-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .check-mark {
+            font-weight: 800;
+            color: var(--cobalt);
+        }
+
+        html.dark .check-mark,
+        .pricing-card--popular .check-mark {
+            color: var(--marigold);
+        }
+
+        /* 15. KONTAK KAMI & FAQ */
+        .contact-faq-section {
+            padding: 5rem 0;
+            background-color: var(--bg-subtle);
+            border-top: 2px solid var(--border-color);
+        }
+
+        @media (min-width: 1024px) {
+            .contact-faq-section { padding: 7rem 0; }
+        }
+
+        .contact-faq-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (min-width: 1024px) {
+            .contact-faq-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .faq-item {
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard-sm);
+            overflow: hidden;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 1.1rem 1.4rem;
+            background: transparent;
+            border: none;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .faq-icon {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--cobalt);
+            flex-shrink: 0;
+        }
+
+        html.dark .faq-icon {
+            color: var(--marigold);
+        }
+
+        .faq-content {
+            padding: 0.75rem 1.4rem 1.25rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* Contact Card */
+        .contact-card {
+            padding: 1.75rem;
+            border-radius: var(--radius-xl);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard-lg);
+        }
+
+        html.dark .contact-card {
+            box-shadow: 8px 8px 0px 0px var(--marigold);
+        }
+
+        @media (min-width: 640px) {
+            .contact-card { padding: 2.25rem; }
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .form-label {
+            display: block;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-input);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--cobalt);
+        }
+
+        html.dark .form-control:focus {
+            border-color: var(--marigold);
+        }
+
+        textarea.form-control {
+            resize: none;
+        }
+
+        .contact-shortcuts {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 2px dashed var(--border-subtle);
+        }
+
+        .contact-shortcuts__title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .shortcut-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .shortcut-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-main);
+            border: 2px solid var(--border-color);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.78rem;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .shortcut-pill--wa:hover {
+            background-color: var(--wa-green);
+            color: var(--charcoal);
+            border-color: var(--charcoal);
+        }
+
+        .shortcut-pill--mail:hover {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            border-color: var(--charcoal);
+        }
+
+        .status-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: var(--radius-full);
+        }
+
+        /* 16. FOOTER */
+        .site-footer {
+            background-color: var(--charcoal);
+            color: #F6F5F0;
+            border-top: 4px solid var(--marigold);
+            padding: 4rem 0 2.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid { grid-template-columns: 4fr 2fr 3fr 3fr; }
+        }
+
+        .footer-desc {
+            font-size: 0.875rem;
+            color: rgba(246, 245, 240, 0.75);
+            max-width: 22rem;
+            margin-top: 1rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: var(--radius-md);
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .social-link--ig:hover { background: linear-gradient(45deg, #FBBF24, #EC4899, #9333EA); }
+        .social-link--tt:hover { background-color: var(--cobalt); }
+        .social-link--yt:hover { background-color: #FF0000; }
+        .social-link--li:hover { background-color: #0A66C2; }
+
+        .footer-heading {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--marigold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.875rem;
+            color: rgba(246, 245, 240, 0.76);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-top: 0.75rem;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: var(--radius-md);
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            color: var(--white);
+            font-size: 0.875rem;
+            outline: none;
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--marigold);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.78rem;
+            color: rgba(246, 245, 240, 0.6);
+        }
+
+        @media (min-width: 640px) {
+            .footer-bottom { flex-direction: row; }
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .footer-legal a:hover {
+            color: var(--marigold);
+        }
+
+        /* 17. LIVE CHAT WIDGET */
+        .chat-wrapper {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .chat-panel {
+            margin-bottom: 1rem;
+            width: calc(100vw - 2.5rem);
+            max-width: 24rem;
+            max-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-xl);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard-lg);
+            overflow: hidden;
+            transform-origin: bottom right;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        html.dark .chat-panel {
+            box-shadow: 8px 8px 0px 0px var(--cobalt);
+        }
+
+        .chat-panel.is-open {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .chat-header {
+            background-color: var(--cobalt);
+            color: var(--white);
+            padding: 1rem 1.25rem;
+            border-bottom: 2px solid var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .chat-header__info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chat-avatar {
+            position: relative;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: var(--radius-md);
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            border: 2px solid var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chat-avatar__dot {
+            position: absolute;
+            bottom: -0.25rem;
+            right: -0.25rem;
+            width: 0.85rem;
+            height: 0.85rem;
+            border-radius: var(--radius-full);
+            background-color: var(--emerald);
+            border: 2px solid var(--charcoal);
+        }
+
+        .chat-header h3 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.95rem;
+            line-height: 1.2;
+        }
+
+        .chat-status {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.86);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.15rem;
+        }
+
+        .chat-status__pulse {
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: var(--radius-full);
+            background-color: var(--emerald);
+            animation: pulseAnim 1.8s infinite;
+        }
+
+        .chat-close-btn {
+            padding: 0.45rem;
+            border-radius: var(--radius-md);
+            background-color: rgba(255, 255, 255, 0.16);
+            color: var(--white);
+            border: 1px solid rgba(26, 26, 31, 0.35);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-close-btn:hover {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            background-color: var(--bg-main);
+            min-height: 250px;
+            max-height: 340px;
+        }
+
+        .chat-msg {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+
+        .chat-msg--user {
+            justify-content: flex-end;
+        }
+
+        .chat-bot-badge {
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 0.5rem;
+            background-color: var(--cobalt);
+            color: var(--white);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.7rem;
+            border: 1px solid var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        .chat-bubble {
+            max-width: 82%;
+            padding: 0.8rem 0.9rem;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard-sm);
+            font-size: 0.84rem;
+            line-height: 1.5;
+        }
+
+        .chat-bubble--bot {
+            border-top-left-radius: 0;
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+        }
+
+        .chat-bubble--user {
+            border-top-right-radius: 0;
+            background-color: var(--cobalt);
+            color: var(--white);
+            border-color: var(--charcoal);
+        }
+
+        .chat-time {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-top: 0.35rem;
+            color: var(--text-faint);
+        }
+
+        .chat-bubble--user .chat-time {
+            color: rgba(255, 255, 255, 0.72);
+            text-align: right;
+        }
+
+        .typing-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.75rem 1rem;
+        }
+
+        .typing-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: var(--radius-full);
+            background-color: var(--cobalt);
+            animation: bounceDot 0.9s infinite;
+        }
+
+        html.dark .typing-dot {
+            background-color: var(--marigold);
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+        .chat-quick-replies {
+            padding: 0.65rem 1rem;
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .quick-reply-btn {
+            padding: 0.35rem 0.65rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .quick-reply-btn:hover {
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            border-color: var(--charcoal);
+        }
+
+        .chat-form {
+            padding: 0.75rem;
+            background-color: var(--bg-surface);
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.65rem 0.85rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-input);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 0.84rem;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: var(--cobalt);
+        }
+
+        html.dark .chat-input:focus {
+            border-color: var(--marigold);
+        }
+
+        .chat-send-btn {
+            padding: 0.625rem;
+            border-radius: var(--radius-md);
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chat-send-btn:hover {
+            background-color: var(--marigold-hover);
+        }
+
+        .chat-footer {
+            padding: 0.55rem 1rem;
+            background-color: var(--bg-main);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+        }
+
+        .chat-footer__link {
+            font-family: var(--font-display);
+            font-weight: 800;
+            color: var(--cobalt);
+        }
+
+        html.dark .chat-footer__link {
+            color: var(--marigold);
+        }
+
+        .chat-footer__link:hover {
+            text-decoration: underline;
+        }
+
+        .chat-toggle-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.25rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--cobalt);
+            color: var(--white);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.875rem;
+            border: 2px solid var(--charcoal);
+            box-shadow: var(--shadow-hard);
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .chat-toggle-btn:hover {
+            background-color: var(--cobalt-dark);
+            transform: translateY(-3px);
+        }
+
+        .chat-unread-dot {
+            position: absolute;
+            top: -0.5rem;
+            right: -0.5rem;
+            width: 1.3rem;
+            height: 1.3rem;
+            border-radius: var(--radius-full);
+            background-color: var(--marigold);
+            color: var(--charcoal);
+            font-size: 0.68rem;
+            font-weight: 800;
+            border: 2px solid var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-toggle-label {
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .chat-toggle-label { display: inline; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         CUSTOM TOAST NOTIFICATION CONTAINER (No native alert())
+         ========================================================= -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- =========================================================
+         HEADER / NAVIGATION
+         ========================================================= -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <!-- Brand Logo -->
+                <a href="#" class="brand-logo">
+                    <div class="brand-logo__mark">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <span class="brand-logo__text">Socia<span>Grow</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav" aria-label="Navigasi Utama">
+                    <a href="#layanan">Layanan</a>
+                    <a href="#unggulan">Keunggulan</a>
+                    <a href="#benefit">Benefit</a>
+                    <a href="#portofolio">Portofolio</a>
+                    <a href="#harga">Paket Harga</a>
+                    <a href="#kontak-faq">Kontak & FAQ</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="header-actions">
+                    <!-- Dark / Light Mode Toggle -->
+                    <button id="theme-toggle" type="button" class="icon-btn theme-toggle" aria-label="Ganti tema gelap atau terang">
+                        <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <!-- Desktop CTA -->
+                    <a href="#kontak-faq" class="btn btn--marigold btn--sm header-cta">
+                        Konsultasi Gratis
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Buka menu navigasi">
+                        <svg id="menu-open-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menu-close-icon" class="is-hidden" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="mobile-menu is-hidden">
+            <div class="mobile-menu__links">
+                <a href="#layanan" class="mobile-link">Layanan Utama</a>
+                <a href="#unggulan" class="mobile-link">Keunggulan</a>
+                <a href="#benefit" class="mobile-link">Benefit Produk</a>
+                <a href="#portofolio" class="mobile-link">Portofolio</a>
+                <a href="#harga" class="mobile-link">Paket Harga</a>
+                <a href="#kontak-faq" class="mobile-link">Kontak & FAQ</a>
+            </div>
+            <div class="mobile-menu__cta">
+                <a href="#kontak-faq" class="mobile-link btn btn--marigold btn--md btn--full">Mulai Konsultasi Gratis</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             HERO SECTION
+             ========================================================= -->
+        <section class="hero">
+            <div class="hero-blob hero-blob--top"></div>
+            <div class="hero-blob hero-blob--bottom"></div>
+
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Left Copy -->
+                    <div class="hero-copy reveal">
+                        <div class="hero-badge">
+                            <span class="ping-dot">
+                                <span class="ping-dot__ring"></span>
+                                <span class="ping-dot__core"></span>
+                            </span>
+                            <span class="hero-badge__text">#1 Agensi Social Media Marketing 2026</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            Ubah Followers Jadi <span class="highlight-box">Omzet Nyata</span> untuk Bisnismu.
+                        </h1>
+
+                        <p class="hero-desc">
+                            <strong>SociaGrow</strong> membantu bisnis berkembang melalui strategi pemasaran media sosial berbasis data, konten kreatif yang viral, dan manajemen iklan presisi di Instagram, TikTok, serta Meta Ads.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="#harga" class="btn btn--marigold btn--lg">
+                                Lihat Paket Harga
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </a>
+                            <a href="#portofolio" class="btn btn--surface btn--lg">Eksplor Portofolio</a>
+                        </div>
+
+                        <div class="social-proof">
+                            <div class="avatar-stack">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                                     onerror="this.src='https://placehold.co/100x100/2446FF/FFFFFF?text=K1'" alt="Klien SociaGrow 1">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                                     onerror="this.src='https://placehold.co/100x100/FFB302/1A1A1F?text=K2'" alt="Klien SociaGrow 2">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80"
+                                     onerror="this.src='https://placehold.co/100x100/2446FF/FFFFFF?text=K3'" alt="Klien SociaGrow 3">
+                                <div class="avatar-count">180+</div>
+                            </div>
+                            <div>
+                                <div class="proof-stars">★★★★★ <span class="proof-rating">4.9/5</span></div>
+                                <p class="proof-text">Dipercaya 180+ Brand UMKM hingga Korporasi</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Visual Collage -->
+                    <div class="hero-visual reveal delay-2">
+                        <div class="hero-frame">
+                            <div class="hero-frame__inner">
+                                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85"
+                                     onerror="this.src='https://placehold.co/800x600/2446FF/FFFFFF?text=SociaGrow+Creative+Team'"
+                                     alt="Tim Kreatif SociaGrow merancang strategi media sosial" class="hero-frame__img">
+
+                                <div class="glass-metric">
+                                    <div class="glass-metric__top">
+                                        <span class="glass-metric__label">Rata-rata Kenaikan ROAS</span>
+                                        <span class="glass-metric__badge">+340%</span>
+                                    </div>
+                                    <p class="glass-metric__value">4.8x Return on Ad Spend</p>
+                                    <div class="progress-track">
+                                        <div class="progress-fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Sticker 1 -->
+                        <div class="floating-sticker floating-sticker--tr"
+                             onclick="showToast('Konten Reels & TikTok kami rata-rata tembus 250K+ views organik!', 'info')">
+                            <span style="font-size: 1.25rem;">🔥</span>
+                            <div>
+                                <p class="sticker-title">Viral Content Lab</p>
+                                <p class="sticker-sub">Reels & TikTok Ready</p>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Sticker 2 -->
+                        <div class="floating-sticker floating-sticker--tl"
+                             onclick="showToast('Laporan performa transparan & real-time setiap minggu!', 'success')">
+                            <svg width="20" height="20" style="color: var(--marigold);" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
+                            </svg>
+                            <span class="sticker-title">Data-Driven Growth</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             DYNAMIC MARQUEE BANNER
+             ========================================================= -->
+        <div class="marquee-band">
+            <div class="marquee-track">
+                <span>✦ SOCIAL MEDIA MANAGEMENT</span>
+                <span class="marquee-accent">✦ PERFORMANCE ADS (META & TIKTOK)</span>
+                <span>✦ SHORT-FORM VIDEO PRODUCTION</span>
+                <span class="marquee-accent">✦ KOL & INFLUENCER CAMPAIGN</span>
+                <span>✦ BRAND IDENTITY & VISUAL FEED</span>
+                <span class="marquee-accent">✦ SOCIAL MEDIA MANAGEMENT</span>
+                <span>✦ PERFORMANCE ADS (META & TIKTOK)</span>
+                <span class="marquee-accent">✦ SHORT-FORM VIDEO PRODUCTION</span>
+                <span>✦ KOL & INFLUENCER CAMPAIGN</span>
+                <span class="marquee-accent">✦ BRAND IDENTITY & VISUAL FEED</span>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             PLATFORM MEDIA SOSIAL
+             ========================================================= -->
+        <section aria-label="Platform Media Sosial" class="platforms-section">
+            <div class="container">
+                <div class="section-header-center reveal">
+                    <span class="section-pill section-pill--marigold">Ekosistem Multi-Platform</span>
+                    <h2 class="section-title" style="font-size: clamp(1.5rem, 3vw, 2rem);">Platform Media Sosial yang Kami Kuasai</h2>
+                </div>
+
+                <div class="platforms-grid reveal delay-1">
+                    <!-- Instagram -->
+                    <button type="button" class="platform-card"
+                        onclick="showToast('Instagram: Optimasi Reels, Carousel Estetik & IG Ads dengan target konversi tinggi!', 'info')">
+                        <div class="platform-icon platform-icon--ig">
+                            <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </div>
+                        <div>
+                            <p class="platform-name">Instagram</p>
+                            <p class="platform-sub">Reels & Feed</p>
+                        </div>
+                    </button>
+
+                    <!-- TikTok -->
+                    <button type="button" class="platform-card"
+                        onclick="showToast('TikTok: Strategi FYP Organik, TikTok Shop & Live Commerce untuk penjualan instan!', 'info')">
+                        <div class="platform-icon platform-icon--tt">
+                            <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                        </div>
+                        <div>
+                            <p class="platform-name">TikTok</p>
+                            <p class="platform-sub">FYP & Shop</p>
+                        </div>
+                    </button>
+
+                    <!-- Meta Ads -->
+                    <button type="button" class="platform-card"
+                        onclick="showToast('Meta & Facebook Ads: Funnel retargeting presisi untuk leads B2C & B2B!', 'info')">
+                        <div class="platform-icon platform-icon--fb">
+                            <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                        </div>
+                        <div>
+                            <p class="platform-name">Meta Ads</p>
+                            <p class="platform-sub">FB & IG Funnel</p>
+                        </div>
+                    </button>
+
+                    <!-- YouTube -->
+                    <button type="button" class="platform-card"
+                        onclick="showToast('YouTube: Produksi YouTube Shorts & Video Branding untuk jangkauan jangka panjang!', 'info')">
+                        <div class="platform-icon platform-icon--yt">
+                            <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </div>
+                        <div>
+                            <p class="platform-name">YouTube</p>
+                            <p class="platform-sub">Shorts & Ads</p>
+                        </div>
+                    </button>
+
+                    <!-- LinkedIn -->
+                    <button type="button" class="platform-card"
+                        onclick="showToast('LinkedIn: Personal Branding Founder & B2B Lead Generation profesional!', 'info')">
+                        <div class="platform-icon platform-icon--li">
+                            <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </div>
+                        <div>
+                            <p class="platform-name">LinkedIn</p>
+                            <p class="platform-sub">B2B Authority</p>
+                        </div>
+                    </button>
+
+                    <!-- WhatsApp -->
+                    <button type="button" class="platform-card"
+                        onclick="showToast('WhatsApp Business: Integrasi Click-to-WhatsApp Ads untuk closing lebih cepat!', 'info')">
+                        <div class="platform-icon platform-icon--wa">
+                            <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                        </div>
+                        <div>
+                            <p class="platform-name">WhatsApp</p>
+                            <p class="platform-sub">Direct Closing</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             LAYANAN UTAMA
+             ========================================================= -->
+        <section id="layanan" class="section-pad">
+            <div class="container">
+                <div class="section-header-left reveal">
+                    <span class="section-pill section-pill--cobalt">Layanan Utama</span>
+                    <h2 class="section-title">Solusi Lengkap untuk Dominasi Media Sosial</h2>
+                    <p class="section-subtitle">
+                        Dari perencanaan strategi hingga eksekusi iklan berbayar, tim spesialis kami menangani semuanya agar Anda fokus mengembangkan bisnis.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <article class="service-card reveal">
+                        <div>
+                            <div class="service-media">
+                                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=80"
+                                     onerror="this.src='https://placehold.co/600x400/FFB302/1A1A1F?text=Reels+%26+TikTok'"
+                                     alt="Produksi konten aplikasi media sosial Reels dan TikTok">
+                                <div class="service-badge-icon bg-marigold">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Produksi Konten & Reels</h3>
+                            <p>Konsep skrip, pengambilan gambar, hingga editing video pendek (Reels, TikTok, Shorts) dan desain carousel yang menghentikan scroll audiens.</p>
+                        </div>
+                        <div class="service-footer">
+                            <span>IG • TikTok • Shorts</span>
+                            <span class="service-arrow">→</span>
+                        </div>
+                    </article>
+
+                    <!-- Service 2 -->
+                    <article class="service-card reveal delay-1">
+                        <div>
+                            <div class="service-media">
+                                <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=700&q=80"
+                                     onerror="this.src='https://placehold.co/600x400/2446FF/FFFFFF?text=Meta+%26+TikTok+Ads'"
+                                     alt="Iklan berbayar Meta Ads dan Instagram di smartphone">
+                                <div class="service-badge-icon bg-cobalt">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Paid Social & Performance Ads</h3>
+                            <p>Optimasi Meta Ads & TikTok Ads dengan A/B testing kreatif, retargeting berlapis, dan pelacakan konversi demi memaksimalkan ROAS.</p>
+                        </div>
+                        <div class="service-footer">
+                            <span>Meta Ads • TikTok Ads</span>
+                            <span class="service-arrow">→</span>
+                        </div>
+                    </article>
+
+                    <!-- Service 3 -->
+                    <article class="service-card reveal delay-2">
+                        <div>
+                            <div class="service-media">
+                                <img src="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&w=700&q=80"
+                                     onerror="this.src='https://placehold.co/600x400/34D399/1A1A1F?text=KOL+%26+Influencer'"
+                                     alt="Kampanye KOL dan Influencer media sosial">
+                                <div class="service-badge-icon bg-emerald">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>KOL & Influencer Marketing</h3>
+                            <p>Kurasi kreator yang tepat sasaran, negosiasi rate card, penyusunan brief kampanye, hingga evaluasi dampak penjualan dari setiap KOL.</p>
+                        </div>
+                        <div class="service-footer">
+                            <span>Nano • Micro • Mega KOL</span>
+                            <span class="service-arrow">→</span>
+                        </div>
+                    </article>
+
+                    <!-- Service 4 -->
+                    <article class="service-card reveal delay-3">
+                        <div>
+                            <div class="service-media">
+                                <img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=700&q=80"
+                                     onerror="this.src='https://placehold.co/600x400/FB7185/1A1A1F?text=Social+Management'"
+                                     alt="Manajemen akun media sosial dan interaksi audiens">
+                                <div class="service-badge-icon bg-rose">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Social Media Management</h3>
+                            <p>Pengelolaan kalender konten harian, penjadwalan otomatis, copywriting persuasif, serta interaksi cepat dengan audiens di DM & komentar.</p>
+                        </div>
+                        <div class="service-footer">
+                            <span>Full Account Care</span>
+                            <span class="service-arrow">→</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             UNGGULAN (KEUNGGULAN SOCIAGROW)
+             ========================================================= -->
+        <section id="unggulan" class="highlights-section">
+            <div class="dot-pattern"></div>
+            <div class="container">
+                <div class="highlights-grid">
+                    <div class="reveal">
+                        <span class="section-pill section-pill--marigold">Keunggulan Kami</span>
+                        <h2 class="highlights-title">Bukan Sekadar Agensi Posting Konten Biasa.</h2>
+                        <p class="highlights-desc">
+                            Kami menggabungkan psikologi konsumen, tren algoritma terkini, dan analitik bisnis untuk membangun mesin pertumbuhan media sosial yang berkelanjutan.
+                        </p>
+
+                        <div class="stats-row">
+                            <div class="stat-box">
+                                <p class="stat-box__num">50M+</p>
+                                <p class="stat-box__label">Total Organic Views Klien</p>
+                            </div>
+                            <div class="stat-box">
+                                <p class="stat-box__num">94%</p>
+                                <p class="stat-box__label">Tingkat Retensi Klien</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-cards reveal delay-2">
+                        <div class="highlight-card">
+                            <div class="highlight-num">01</div>
+                            <h3>Tim Spesialis Terdedikasi</h3>
+                            <p>Setiap brand didampingi Strategist, Content Creator, Desainer Grafis, dan Media Buyer khusus tanpa dibagi secara berlebihan.</p>
+                        </div>
+
+                        <div class="highlight-card highlight-card--offset">
+                            <div class="highlight-num">02</div>
+                            <h3>Dashboard Laporan Real-Time</h3>
+                            <p>Pantau metrik reach, engagement, biaya per leads (CPL), hingga ROAS kapan saja melalui dasbor transparan 24/7.</p>
+                        </div>
+
+                        <div class="highlight-card">
+                            <div class="highlight-num">03</div>
+                            <h3>Eksekusi Cepat & Adaptif Tren</h3>
+                            <p>Algoritma dan audio tren berubah dalam hitungan hari. Workflow kami memungkinkan produksi konten responsif dalam 48 jam.</p>
+                        </div>
+
+                        <div class="highlight-card highlight-card--offset">
+                            <div class="highlight-num">04</div>
+                            <h3>Fokus Konversi & Penjualan</h3>
+                            <p>Kami tidak terjebak vanity metrics. Setiap hook, CTA, dan funnel dirancang untuk mengarahkan audiens menuju pembelian.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             BENEFIT PRODUK
+             ========================================================= -->
+        <section id="benefit" class="section-pad">
+            <div class="container">
+                <div class="benefit-grid">
+                    <div class="benefit-visual reveal">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85"
+                             onerror="this.src='https://placehold.co/800x600/1A1A1F/FFB302?text=Analytics+Growth'"
+                             alt="Dashboard analitik pertumbuhan media sosial SociaGrow">
+                        <div class="benefit-glass-badge">
+                            <p class="benefit-glass-badge__label">Hemat Biaya Tim In-House</p>
+                            <p class="benefit-glass-badge__val">Hingga 60%</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-content reveal delay-1">
+                        <div>
+                            <span class="section-pill section-pill--marigold">Benefit Untuk Bisnis Anda</span>
+                            <h2 class="section-title">Dampak Nyata Sejak Bulan Pertama Kolaborasi</h2>
+                            <p class="section-subtitle">
+                                Bekerja sama dengan SociaGrow memberi Anda akses instan ke tim kreatif senior tanpa repot proses rekrutmen, pelatihan, dan beli alat produksi mahal.
+                            </p>
+                        </div>
+
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-item__icon bg-cobalt">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3>Brand Awareness & Kepercayaan Meningkat Drastis</h3>
+                                    <p>Feed yang estetik dan konsisten menjadikan brand Anda terlihat jauh lebih kredibel dibanding kompetitor.</p>
+                                </div>
+                            </div>
+
+                            <div class="benefit-item">
+                                <div class="benefit-item__icon bg-marigold">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3>Budget Iklan Lebih Efisien & Terukur</h3>
+                                    <p>Berhenti membakar uang iklan tanpa arah. Setiap rupiah iklan dioptimalkan untuk mendatangkan calon pembeli potensial.</p>
+                                </div>
+                            </div>
+
+                            <div class="benefit-item">
+                                <div class="benefit-item__icon bg-emerald">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3>Hemat 20+ Jam Waktu Operasional Setiap Minggu</h3>
+                                    <p>Anda cukup menyetujui kalender konten bulanan, lalu biarkan tim kami mengeksekusi seluruh proses kreatif hingga laporan.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PORTOFOLIO (ASYMMETRIC GRID)
+             ========================================================= -->
+        <section id="portofolio" class="portfolio-section">
+            <div class="container">
+                <div class="portfolio-top reveal">
+                    <div style="max-width: 36rem;">
+                        <span class="section-pill section-pill--cobalt">Studi Kasus & Portofolio</span>
+                        <h2 class="section-title">Karya Nyata, Pertumbuhan Terbukti.</h2>
+                    </div>
+
+                    <div class="filter-group" id="portfolio-filters">
+                        <button type="button" data-filter="all" class="filter-btn is-active">Semua</button>
+                        <button type="button" data-filter="fnb" class="filter-btn">F&B</button>
+                        <button type="button" data-filter="beauty" class="filter-btn">Beauty & Fashion</button>
+                        <button type="button" data-filter="tech" class="filter-btn">Tech & SaaS</button>
+                    </div>
+                </div>
+
+                <!-- Asymmetric Grid: 7+5 and 5+7 -->
+                <div class="portfolio-grid" id="portfolio-grid">
+                    <!-- Item 1 (7 cols) -->
+                    <article data-category="beauty" class="portfolio-item portfolio-card col-span-7 reveal">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=85"
+                             onerror="this.src='https://placehold.co/900x600/2446FF/FFFFFF?text=Lumina+Skincare'"
+                             alt="Kampanye Sosial Media Lumina Skincare" class="portfolio-card__img">
+                        <div class="portfolio-tags">
+                            <span class="tag-pill bg-marigold">ROAS 6.2x</span>
+                            <span class="tag-pill tag-pill--white">Beauty & Skincare</span>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>Lumina Botanical Skin</h3>
+                                <p>Strategi TikTok Shop & 45 Micro-KOL yang melesatkan omzet bulanan hingga +310% dalam 90 hari.</p>
+                            </div>
+                            <button type="button" class="portfolio-action" aria-label="Detail studi kasus Lumina"
+                                onclick="showToast('Studi kasus Lumina Botanical Skin: +180K Followers & 6.2x ROAS!', 'info')">↗</button>
+                        </div>
+                    </article>
+
+                    <!-- Item 2 (5 cols) -->
+                    <article data-category="fnb" class="portfolio-item portfolio-card portfolio-card--alt col-span-5 reveal delay-1">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=85"
+                             onerror="this.src='https://placehold.co/700x600/FFB302/1A1A1F?text=Kopi+Senja+Roastery'"
+                             alt="Kampanye Instagram Kopi Senja Roastery" class="portfolio-card__img">
+                        <div class="portfolio-tags">
+                            <span class="tag-pill bg-emerald">4.2M Views</span>
+                            <span class="tag-pill tag-pill--white">F&B Lifestyle</span>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>Kopi Senja Roastery</h3>
+                                <p>Rebranding visual feed & seri Reels storytelling yang menaikkan kunjungan 12 gerai sebesar 85%.</p>
+                            </div>
+                            <button type="button" class="portfolio-action" aria-label="Detail studi kasus Kopi Senja"
+                                onclick="showToast('Studi kasus Kopi Senja: 4.2 Juta Views Organik & +85% Kunjungan Gerai!', 'info')">↗</button>
+                        </div>
+                    </article>
+
+                    <!-- Item 3 (5 cols) -->
+                    <article data-category="tech" class="portfolio-item portfolio-card portfolio-card--alt col-span-5 reveal">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85"
+                             onerror="this.src='https://placehold.co/700x600/2446FF/FFFFFF?text=FinFlow+App'"
+                             alt="Kampanye Akuisisi Pengguna FinFlow App" class="portfolio-card__img">
+                        <div class="portfolio-tags">
+                            <span class="tag-pill bg-cobalt">-48% CAC</span>
+                            <span class="tag-pill tag-pill--white">Tech & SaaS</span>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>FinFlow Kasir Cloud</h3>
+                                <p>Funnel Meta Ads B2B yang memangkas biaya akuisisi pelanggan hingga 48% dengan 2.400+ demo terbooking.</p>
+                            </div>
+                            <button type="button" class="portfolio-action" aria-label="Detail studi kasus FinFlow"
+                                onclick="showToast('Studi kasus FinFlow: 2.400+ Demo B2B & Biaya Akuisisi turun 48%!', 'info')">↗</button>
+                        </div>
+                    </article>
+
+                    <!-- Item 4 (7 cols) -->
+                    <article data-category="beauty" class="portfolio-item portfolio-card col-span-7 reveal delay-1">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85"
+                             onerror="this.src='https://placehold.co/900x600/1A1A1F/FFB302?text=UrbanVibe+Apparel'"
+                             alt="Kampanye Fashion UrbanVibe Apparel" class="portfolio-card__img">
+                        <div class="portfolio-tags">
+                            <span class="tag-pill bg-marigold">Sold Out 72 Jam</span>
+                            <span class="tag-pill tag-pill--white">Local Fashion</span>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>UrbanVibe Streetwear</h3>
+                                <p>Peluncuran koleksi edisi terbatas menggunakan strategi hype countdown & live commerce—5.000 pcs ludes dalam 3 hari.</p>
+                            </div>
+                            <button type="button" class="portfolio-action" aria-label="Detail studi kasus UrbanVibe"
+                                onclick="showToast('Studi kasus UrbanVibe: 5.000 pcs koleksi habis terjual dalam 72 jam!', 'info')">↗</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAKET HARGA
+             ========================================================= -->
+        <section id="harga" class="section-pad">
+            <div class="container">
+                <div class="section-header-center reveal">
+                    <span class="section-pill section-pill--marigold">Investasi Transparan</span>
+                    <h2 class="section-title">Pilih Paket Pertumbuhan Sesuai Skala Bisnismu</h2>
+                    <p class="section-subtitle">
+                        Tanpa biaya tersembunyi. Bisa upgrade kapan saja seiring meningkatnya performa brand Anda.
+                    </p>
+
+                    <div class="billing-toggle">
+                        <button type="button" id="bill-monthly" class="billing-btn is-active">Bulanan</button>
+                        <button type="button" id="bill-quarterly" class="billing-btn">
+                            Per Kuartal
+                            <span class="discount-pill">Hemat 15%</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Tier 1: Starter -->
+                    <div class="pricing-card reveal">
+                        <div>
+                            <div class="pricing-head">
+                                <h3>Starter</h3>
+                                <span class="pricing-tag">UMKM & Baru Rintis</span>
+                            </div>
+                            <p class="pricing-desc">Fondasi visual dan konsistensi konten untuk membangun kepercayaan audiens.</p>
+                            <div class="pricing-price">
+                                <span class="price-amount" data-monthly="Rp 4,5jt" data-quarterly="Rp 3,8jt">Rp 4,5jt</span>
+                                <span class="price-period">/bulan</span>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><span class="check-mark">✓</span> 12 Desain Feed / Carousel Profesional</li>
+                                <li><span class="check-mark">✓</span> 4 Video Reels / TikTok (Editing + Script)</li>
+                                <li><span class="check-mark">✓</span> Copywriting Caption & Riset Hashtag</li>
+                                <li><span class="check-mark">✓</span> Penjadwalan Konten (IG & TikTok)</li>
+                                <li><span class="check-mark">✓</span> Laporan Performa Bulanan</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="btn btn--surface btn--md btn--full" onclick="selectPlan('Starter')">
+                            Pilih Paket Starter
+                        </button>
+                    </div>
+
+                    <!-- Tier 2: Growth Scale -->
+                    <div class="pricing-card pricing-card--popular reveal delay-1">
+                        <div class="popular-badge">★ Paling Diminati</div>
+                        <div>
+                            <div class="pricing-head">
+                                <h3>Growth Scale</h3>
+                                <span class="pricing-tag">Scale-Up Brand</span>
+                            </div>
+                            <p class="pricing-desc">Kombinasi konten organik agresif dan iklan berbayar untuk ledakan omzet.</p>
+                            <div class="pricing-price">
+                                <span class="price-amount" data-monthly="Rp 8,9jt" data-quarterly="Rp 7,5jt">Rp 8,9jt</span>
+                                <span class="price-period">/bulan</span>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><span class="check-mark">✓</span> 20 Desain Feed / Carousel & 15 Story</li>
+                                <li><span class="check-mark">✓</span> 10 Video Reels / TikTok (Termasuk Talent/Shoot)</li>
+                                <li><span class="check-mark">✓</span> Manajemen Meta Ads & TikTok Ads</li>
+                                <li><span class="check-mark">✓</span> Admin Interaksi Komentar & DM Dasar</li>
+                                <li><span class="check-mark">✓</span> Dasbor Real-Time + Meeting Evaluasi 2 Mingguan</li>
+                                <li><span class="check-mark">✓</span> Dedicated Account Strategist</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="btn btn--marigold btn--md btn--full" onclick="selectPlan('Growth Scale')">
+                            Mulai dengan Growth Scale →
+                        </button>
+                    </div>
+
+                    <!-- Tier 3: Dominance -->
+                    <div class="pricing-card reveal delay-2">
+                        <div>
+                            <div class="pricing-head">
+                                <h3>Dominance</h3>
+                                <span class="pricing-tag">Korporasi / Multi-Brand</span>
+                            </div>
+                            <p class="pricing-desc">Solusi full-funnel menyeluruh termasuk produksi studio, KOL, dan live commerce.</p>
+                            <div class="pricing-price">
+                                <span class="price-amount" data-monthly="Rp 16,5jt" data-quarterly="Rp 14jt">Rp 16,5jt</span>
+                                <span class="price-period">/bulan</span>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><span class="check-mark">✓</span> 30 Konten Feed + 20 Video Short-Form</li>
+                                <li><span class="check-mark">✓</span> Manajemen KOL / Influencer End-to-End</li>
+                                <li><span class="check-mark">✓</span> Performance Ads Multi-Channel (Unlimited Campaign)</li>
+                                <li><span class="check-mark">✓</span> Sesi Pemotretan & Video Studio Bulanan</li>
+                                <li><span class="check-mark">✓</span> Dukungan Prioritas WhatsApp VIP 7 Hari</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="btn btn--surface btn--md btn--full" onclick="selectPlan('Dominance')">
+                            Konsultasi Paket Dominance
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             KONTAK KAMI & FAQ
+             ========================================================= -->
+        <section id="kontak-faq" class="contact-faq-section">
+            <div class="container">
+                <div class="contact-faq-grid">
+                    <!-- Left: FAQ -->
+                    <div class="reveal">
+                        <span class="section-pill section-pill--cobalt">Pertanyaan Umum (FAQ)</span>
+                        <h2 class="section-title">Masih Ada Pertanyaan? Kami Jawab di Sini.</h2>
+
+                        <div class="faq-list" id="faq-accordion">
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger">
+                                    <span>Berapa lama hasil pemasaran media sosial mulai terlihat?</span>
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-content is-hidden">
+                                    Untuk kampanye berbayar (Meta & TikTok Ads), peningkatan trafik dan leads biasanya sudah terlihat pada minggu ke-2. Untuk pertumbuhan organik, momentum kuat umumnya terbentuk konsisten di bulan ke-2 hingga ke-3.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger">
+                                    <span>Apakah harga paket sudah termasuk budget iklan (Ad Spend)?</span>
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-content is-hidden">
+                                    Biaya paket adalah jasa manajemen & produksi tim SociaGrow. Budget iklan (Ad Spend) dibayarkan langsung ke platform Meta/TikTok menggunakan akun iklan milik klien sendiri agar 100% transparan.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger">
+                                    <span>Bagaimana alur revisi dan persetujuan konten sebelum tayang?</span>
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-content is-hidden">
+                                    Setiap awal bulan kami mengirimkan Content Plan & preview visual 7 hari sebelum jadwal tayang. Anda mendapat hingga 2x revisi minor per konten untuk memastikan kesesuaian dengan karakter brand.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger">
+                                    <span>Apakah SociaGrow melayani klien di luar kota atau seluruh Indonesia?</span>
+                                    <span class="faq-icon">+</span>
+                                </button>
+                                <div class="faq-content is-hidden">
+                                    Tentu! Lebih dari 65% klien kami tersebar di Jakarta, Bandung, Medan, Surabaya, hingga Bali. Produk dapat dikirimkan ke studio produksi kami untuk kebutuhan foto dan video konten.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Contact Form -->
+                    <div class="reveal delay-2">
+                        <div class="contact-card">
+                            <span class="section-pill section-pill--marigold">Hubungi Kami</span>
+                            <h3 class="section-title" style="font-size: clamp(1.5rem, 2.8vw, 1.875rem);">Siap Scaling Media Sosial Anda?</h3>
+                            <p class="section-subtitle" style="font-size: 0.9rem; margin-top: 0.5rem;">
+                                Isi formulir singkat di bawah ini untuk menjadwalkan sesi audit akun & konsultasi strategi 30 menit gratis.
+                            </p>
+
+                            <form id="contact-form" class="contact-form">
+                                <div class="form-row">
+                                    <div>
+                                        <label for="name" class="form-label">Nama Lengkap *</label>
+                                        <input type="text" id="name" name="name" required placeholder="Contoh: Raka Pratama" class="form-control">
+                                    </div>
+                                    <div>
+                                        <label for="brand" class="form-label">Nama Brand / Bisnis *</label>
+                                        <input type="text" id="brand" name="brand" required placeholder="Contoh: Kopi Nusantara" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div>
+                                        <label for="email" class="form-label">Email / WhatsApp *</label>
+                                        <input type="text" id="email" name="email" required placeholder="email@bisnis.com / 0812..." class="form-control">
+                                    </div>
+                                    <div>
+                                        <label for="plan-select" class="form-label">Paket Diminati</label>
+                                        <select id="plan-select" name="plan" class="form-control">
+                                            <option value="Starter">Starter (Rp 4,5jt/bln)</option>
+                                            <option value="Growth Scale" selected>Growth Scale (Rp 8,9jt/bln)</option>
+                                            <option value="Dominance">Dominance (Rp 16,5jt/bln)</option>
+                                            <option value="Custom">Kebutuhan Custom</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="message" class="form-label">Target atau Tantangan Saat Ini</label>
+                                    <textarea id="message" name="message" rows="3" placeholder="Ceritakan singkat akun Instagram/TikTok Anda dan target yang ingin dicapai..." class="form-control"></textarea>
+                                </div>
+
+                                <div class="form-row" style="margin-top: 0.25rem;">
+                                    <button type="submit" id="btn-send-wa" class="btn btn--wa btn--md btn--full">
+                                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                                        <span>Kirim via WhatsApp</span>
+                                    </button>
+                                    <button type="button" id="btn-send-email" class="btn btn--marigold btn--md btn--full">
+                                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                        <span>Kirim via Email</span>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="contact-shortcuts">
+                                <p class="contact-shortcuts__title">Atau hubungi admin kami secara langsung:</p>
+                                <div class="shortcut-links">
+                                    <a href="https://wa.me/ 0857-6590-6300?text=Halo%20Admin%20SociaGrow%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20Social%20Media%20Marketing."
+                                       target="_blank" rel="noopener noreferrer" class="shortcut-pill shortcut-pill--wa">
+                                        <span class="status-dot" style="background-color: var(--wa-green);"></span>
+                                        WhatsApp: 0857-6590-6300
+                                    </a>
+                                    <a href="mailto:aiiisahputriii@gmail.com?subject=Konsultasi%20Layanan%20SociaGrow" class="shortcut-pill shortcut-pill--mail">
+                                        <span class="status-dot" style="background-color: var(--cobalt);"></span>
+                                        Email: aiiisahputriii@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="brand-logo">
+                        <div class="brand-logo__mark" style="border-color: var(--white);">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                            </svg>
+                        </div>
+                        <span class="brand-logo__text">Socia<span>Grow</span></span>
+                    </a>
+                    <p class="footer-desc">
+                        Membantu bisnis berkembang melalui strategi pemasaran media sosial yang kreatif, terukur, dan berorientasi pada pertumbuhan omzet jangka panjang.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#kontak-faq" aria-label="Instagram SociaGrow" class="social-link social-link--ig">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#kontak-faq" aria-label="TikTok SociaGrow" class="social-link social-link--tt">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                        </a>
+                        <a href="#kontak-faq" aria-label="YouTube SociaGrow" class="social-link social-link--yt">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="#kontak-faq" aria-label="LinkedIn SociaGrow" class="social-link social-link--li">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Navigasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#layanan">Layanan Utama</a></li>
+                        <li><a href="#unggulan">Keunggulan</a></li>
+                        <li><a href="#benefit">Benefit Produk</a></li>
+                        <li><a href="#portofolio">Portofolio</a></li>
+                        <li><a href="#harga">Paket Harga</a></li>
+                        <li><a href="#kontak-faq">Kontak & FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Layanan Kami</h4>
+                    <ul class="footer-links">
+                        <li><a href="#layanan">Produksi Konten & Reels</a></li>
+                        <li><a href="#layanan">Paid Social (Meta & TikTok Ads)</a></li>
+                        <li><a href="#layanan">KOL & Influencer Marketing</a></li>
+                        <li><a href="#layanan">Social Media Management</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Tips Algoritma Mingguan</h4>
+                    <p style="font-size: 0.875rem; color: rgba(246, 245, 240, 0.76);">Dapatkan studi kasus & strategi konten terbaru langsung ke inbox Anda.</p>
+                    <form id="newsletter-form" class="newsletter-form">
+                        <input type="email" required placeholder="Masukkan email bisnis Anda" class="newsletter-input">
+                        <button type="submit" class="btn btn--marigold btn--sm btn--full">Langganan Gratis</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 SociaGrow Digital Agency. Seluruh hak cipta dilindungi.</p>
+                <div class="footer-legal">
+                    <a href="#kontak-faq">Kebijakan Privasi</a>
+                    <a href="#kontak-faq">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         INTERACTIVE LIVE CHAT WIDGET
+         ========================================================= -->
+    <div id="live-chat-wrapper" class="chat-wrapper">
+        <div id="live-chat-panel" role="dialog" aria-label="Live Chat SociaGrow" aria-hidden="true" class="chat-panel is-hidden">
+            <div class="chat-header">
+                <div class="chat-header__info">
+                    <div class="chat-avatar">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                        </svg>
+                        <span class="chat-avatar__dot"></span>
+                    </div>
+                    <div>
+                        <h3>SociaGrow Live Support</h3>
+                        <p class="chat-status">
+                            <span class="chat-status__pulse"></span>
+                            Online • Balas dalam hitungan detik
+                        </p>
+                    </div>
+                </div>
+                <button type="button" id="close-chat-btn" class="chat-close-btn" aria-label="Tutup live chat">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+                <div class="chat-msg">
+                    <div class="chat-bot-badge">SG</div>
+                    <div class="chat-bubble chat-bubble--bot">
+                        Halo! 👋 Selamat datang di <strong>SociaGrow</strong>. Ada yang bisa kami bantu terkait layanan Social Media Marketing, paket harga, atau konsultasi akun bisnis Anda?
+                        <span class="chat-time">Baru saja</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chat-quick-replies" class="chat-quick-replies">
+                <button type="button" data-prompt="Apa saja paket harga di SociaGrow?" class="quick-reply-btn">💰 Info Paket Harga</button>
+                <button type="button" data-prompt="Layanan apa saja yang tersedia?" class="quick-reply-btn">🚀 Daftar Layanan</button>
+                <button type="button" data-prompt="Bagaimana cara mulai konsultasi gratis?" class="quick-reply-btn">📅 Konsultasi Gratis</button>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <input type="text" id="chat-input" autocomplete="off" required placeholder="Ketik pesan Anda di sini..." class="chat-input">
+                <button type="submit" id="chat-send-btn" class="chat-send-btn" aria-label="Kirim pesan">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                </button>
+            </form>
+
+            <div class="chat-footer">
+                <span style="color: var(--text-muted); font-weight: 500;">Ingin bicara dengan Strategist?</span>
+                <a href="https://wa.me/085765906300?text=Halo%20Admin%20SociaGrow%2C%20saya%20dari%20Live%20Chat%20website%20ingin%20konsultasi."
+                   target="_blank" rel="noopener noreferrer" class="chat-footer__link">
+                    Chat WhatsApp →
+                </a>
+            </div>
+        </div>
+
+        <button type="button" id="live-chat-toggle" class="chat-toggle-btn" aria-label="Buka Live Chat SociaGrow">
+            <span id="chat-unread-dot" class="chat-unread-dot">1</span>
+            <svg id="chat-icon-open" width="20" height="20" style="color: var(--marigold);" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            <svg id="chat-icon-close" class="is-hidden" width="20" height="20" style="color: var(--marigold);" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span class="chat-toggle-label">Live Chat</span>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: THEME, INTERACTIONS, FORM & LIVE CHAT ENGINE
+         ========================================================= -->
+    <script>
+        /**
+         * Menampilkan notifikasi toast kustom (pengganti alert())
+         */
+        function showToast(message, type = 'info') {
+            try {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+
+                const toast = document.createElement('div');
+                toast.className = `toast ${type === 'success' ? 'toast--success' : 'toast--info'}`;
+                toast.innerHTML = `
+                    <span>${message}</span>
+                    <button type="button" class="toast__close" aria-label="Tutup notifikasi">&times;</button>
+                `;
+
+                toast.querySelector('.toast__close').addEventListener('click', () => removeToast(toast));
+                container.appendChild(toast);
+
+                requestAnimationFrame(() => toast.classList.add('is-visible'));
+                setTimeout(() => removeToast(toast), 4500);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function removeToast(toastEl) {
+            if (!toastEl || !toastEl.parentNode) return;
+            toastEl.classList.remove('is-visible');
+            setTimeout(() => {
+                if (toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
+            }, 300);
+        }
+
+        /**
+         * Memilih paket harga, mengisi dropdown di form kontak, lalu scroll ke form
+         */
+        function selectPlan(planName) {
+            try {
+                const selectEl = document.getElementById('plan-select');
+                if (selectEl) selectEl.value = planName;
+                const contactSection = document.getElementById('kontak-faq');
+                if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+                showToast(`Paket "${planName}" dipilih! Silakan lengkapi detail bisnis Anda di form kontak.`, 'info');
+            } catch (err) {
+                console.error('Select plan error:', err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. DARK / LIGHT MODE TOGGLE
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const isDark = document.documentElement.classList.toggle('dark');
+                    try {
+                        localStorage.setItem('sociagrow-theme', isDark ? 'dark' : 'light');
+                    } catch (e) {
+                        console.warn('LocalStorage tidak tersedia.');
+                    }
+                    showToast(isDark ? 'Mode Gelap diaktifkan 🌙' : 'Mode Terang diaktifkan ☀️', 'info');
+                });
+            }
+
+            // 2. MOBILE NAVIGATION MENU
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-open-icon');
+            const closeIcon = document.getElementById('menu-close-icon');
+
+            if (mobileMenuBtn && mobileMenu) {
+                const toggleMenu = (forceClose = false) => {
+                    const shouldHide = forceClose ? true : !mobileMenu.classList.contains('is-hidden');
+                    mobileMenu.classList.toggle('is-hidden', shouldHide);
+                    openIcon.classList.toggle('is-hidden', !shouldHide);
+                    closeIcon.classList.toggle('is-hidden', shouldHide);
+                };
+
+                mobileMenuBtn.addEventListener('click', () => toggleMenu(false));
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => toggleMenu(true));
+                });
+            }
+
+            // 3. PORTFOLIO CATEGORY FILTER
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selected = btn.getAttribute('data-filter');
+                    filterBtns.forEach(b => b.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+
+                    portfolioItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        item.classList.toggle('is-hidden', !(selected === 'all' || category === selected));
+                    });
+                });
+            });
+
+            // 4. PRICING BILLING TOGGLE (Monthly vs Quarterly)
+            const billMonthlyBtn = document.getElementById('bill-monthly');
+            const billQuarterlyBtn = document.getElementById('bill-quarterly');
+            const priceAmounts = document.querySelectorAll('.price-amount');
+
+            if (billMonthlyBtn && billQuarterlyBtn) {
+                const setBilling = (mode) => {
+                    const isMonthly = mode === 'monthly';
+                    billMonthlyBtn.classList.toggle('is-active', isMonthly);
+                    billQuarterlyBtn.classList.toggle('is-active', !isMonthly);
+                    priceAmounts.forEach(el => {
+                        el.textContent = el.getAttribute(isMonthly ? 'data-monthly' : 'data-quarterly');
+                    });
+                };
+
+                billMonthlyBtn.addEventListener('click', () => setBilling('monthly'));
+                billQuarterlyBtn.addEventListener('click', () => setBilling('quarterly'));
+            }
+
+            // 5. FAQ INTERACTIVE ACCORDION
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach((item, index) => {
+                const trigger = item.querySelector('.faq-trigger');
+                const content = item.querySelector('.faq-content');
+                const icon = item.querySelector('.faq-icon');
+
+                if (index === 0) {
+                    content.classList.remove('is-hidden');
+                    icon.textContent = '−';
+                }
+
+                trigger.addEventListener('click', () => {
+                    const isCurrentlyOpen = !content.classList.contains('is-hidden');
+                    faqItems.forEach(other => {
+                        other.querySelector('.faq-content').classList.add('is-hidden');
+                        other.querySelector('.faq-icon').textContent = '+';
+                    });
+
+                    if (!isCurrentlyOpen) {
+                        content.classList.remove('is-hidden');
+                        icon.textContent = '−';
+                    }
+                });
+            });
+
+            // 6. CONTACT FORM SUBMISSION (WHATSAPP & EMAIL)
+            const ADMIN_WHATSAPP = '6281123456789';
+            const ADMIN_EMAIL = 'halo@sociagrow.id';
+            const contactForm = document.getElementById('contact-form');
+            const sendEmailBtn = document.getElementById('btn-send-email');
+
+            function getContactFormData() {
+                return {
+                    name: document.getElementById('name').value.trim(),
+                    brand: document.getElementById('brand').value.trim(),
+                    contact: document.getElementById('email').value.trim(),
+                    plan: document.getElementById('plan-select').value,
+                    message: document.getElementById('message').value.trim() || 'Ingin diskusi strategi & audit akun media sosial.'
+                };
+            }
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    try {
+                        const { name, brand, contact, plan, message } = getContactFormData();
+                        const waText = [
+                            `Halo Admin SociaGrow! 👋`,
+                            `Saya ingin menjadwalkan konsultasi gratis dengan detail berikut:`,
+                            ``,
+                            `• *Nama:* ${name}`,
+                            `• *Brand/Bisnis:* ${brand}`,
+                            `• *Kontak:* ${contact}`,
+                            `• *Paket Diminati:* ${plan}`,
+                            `• *Target/Pesan:* ${message}`
+                        ].join('\n');
+
+                        window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(waText)}`, '_blank', 'noopener,noreferrer');
+                        showToast(`Mengarahkan ke WhatsApp Admin untuk brand "${brand}"...`, 'success');
+                        contactForm.reset();
+                    } catch (err) {
+                        console.error('WhatsApp redirect error:', err);
+                        showToast('Gagal membuka WhatsApp. Silakan gunakan tombol kontak langsung di bawah.', 'info');
+                    }
+                });
+
+                if (sendEmailBtn) {
+                    sendEmailBtn.addEventListener('click', () => {
+                        if (!contactForm.reportValidity()) return;
+                        try {
+                            const { name, brand, contact, plan, message } = getContactFormData();
+                            const subject = `Permintaan Konsultasi SociaGrow - ${brand} (${plan})`;
+                            const body = [
+                                `Halo Tim Admin SociaGrow,`,
+                                ``,
+                                `Saya ingin menjadwalkan sesi audit akun & konsultasi gratis. Berikut detail bisnis saya:`,
+                                ``,
+                                `Nama Lengkap : ${name}`,
+                                `Nama Brand   : ${brand}`,
+                                `Kontak       : ${contact}`,
+                                `Paket Minat  : ${plan}`,
+                                `Pesan/Target : ${message}`,
+                                ``,
+                                `Terima kasih, saya menunggu responsnya.`
+                            ].join('\n');
+
+                            window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                            showToast(`Membuka aplikasi Email menuju ${ADMIN_EMAIL}...`, 'success');
+                            contactForm.reset();
+                        } catch (err) {
+                            console.error('Email redirect error:', err);
+                            showToast('Gagal membuka aplikasi email. Silakan klik alamat email admin di bawah.', 'info');
+                        }
+                    });
+                }
+            }
+
+            // 7. NEWSLETTER FORM
+            const newsletterForm = document.getElementById('newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    showToast('Berhasil berlangganan! Nantikan tips algoritma & tren konten di inbox Anda.', 'success');
+                    newsletterForm.reset();
+                });
+            }
+
+            // 8. SMOOTH SCROLL REVEAL
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-revealed');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('is-revealed'));
+            }
+
+            // 9. LIVE CHAT WIDGET ENGINE (Gemini API + Smart Local Fallback)
+            const chatToggleBtn = document.getElementById('live-chat-toggle');
+            const chatPanel = document.getElementById('live-chat-panel');
+            const closeChatBtn = document.getElementById('close-chat-btn');
+            const chatIconOpen = document.getElementById('chat-icon-open');
+            const chatIconClose = document.getElementById('chat-icon-close');
+            const chatUnreadDot = document.getElementById('chat-unread-dot');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatForm = document.getElementById('chat-form');
+            const chatInput = document.getElementById('chat-input');
+            const chatSendBtn = document.getElementById('chat-send-btn');
+            const quickReplyBtns = document.querySelectorAll('.quick-reply-btn');
+
+            let isChatOpen = false;
+            let isBotTyping = false;
+            const chatHistory = [];
+
+            const SYSTEM_INSTRUCTION = `Kamu adalah asisten live chat ramah dan profesional untuk SociaGrow, agensi pemasaran media sosial modern di Indonesia.
+Informasi penting tentang SociaGrow:
+- Layanan Utama: Produksi Konten & Reels (IG, TikTok, Shorts), Paid Social & Performance Ads (Meta Ads & TikTok Ads), KOL & Influencer Marketing, dan Social Media Management.
+- Platform yang dikuasai: Instagram, TikTok, Meta Ads (Facebook), YouTube, LinkedIn, dan WhatsApp Business.
+- Paket Harga Bulanan (ada diskon 15% untuk paket Per Kuartal):
+  1. Starter: Rp 4,5jt/bln (atau Rp 3,8jt/bln kuartal) — 12 Feed/Carousel, 4 Reels/TikTok, Copywriting & penjadwalan.
+  2. Growth Scale (Paling Diminati): Rp 8,9jt/bln (atau Rp 7,5jt/bln kuartal) — 20 Feed, 15 Story, 10 Reels/TikTok termasuk shoot, Meta & TikTok Ads, Admin DM/Komentar, Dedicated Strategist.
+  3. Dominance: Rp 16,5jt/bln (atau Rp 14jt/bln kuartal) — 30 Feed, 20 Video, KOL End-to-End, Unlimited Ads Campaign, sesi studio bulanan.
+- Budget iklan (Ad Spend) dibayar langsung ke platform oleh klien agar 100% transparan.
+- Konsultasi & audit akun 30 menit GRATIS tersedia via formulir di website atau WhatsApp Admin (+62 811-2345-6789).
+Jawablah dengan bahasa Indonesia yang hangat, ringkas (maksimal 3-4 kalimat), jelas, dan akhiri dengan ajakan berdiskusi atau konsultasi gratis jika relevan.`;
+
+            function setChatOpen(open) {
+                isChatOpen = open;
+                if (open) {
+                    chatPanel.classList.remove('is-hidden');
+                    requestAnimationFrame(() => chatPanel.classList.add('is-open'));
+                    chatPanel.setAttribute('aria-hidden', 'false');
+                    chatIconOpen.classList.add('is-hidden');
+                    chatIconClose.classList.remove('is-hidden');
+                    if (chatUnreadDot) chatUnreadDot.classList.add('is-hidden');
+                    setTimeout(() => chatInput && chatInput.focus(), 180);
+                } else {
+                    chatPanel.classList.remove('is-open');
+                    chatPanel.setAttribute('aria-hidden', 'true');
+                    chatIconOpen.classList.remove('is-hidden');
+                    chatIconClose.classList.add('is-hidden');
+                    setTimeout(() => {
+                        if (!isChatOpen) chatPanel.classList.add('is-hidden');
+                    }, 250);
+                }
+            }
+
+            function getTimeNow() {
+                return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            }
+
+            function escapeHTML(str) {
+                return str.replace(/[&<>"']/g, (m) => ({
+                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                })[m]);
+            }
+
+            function appendChatMessage(sender, text) {
+                const wrapper = document.createElement('div');
+                const safeText = escapeHTML(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+
+                if (sender === 'user') {
+                    wrapper.className = 'chat-msg chat-msg--user';
+                    wrapper.innerHTML = `
+                        <div class="chat-bubble chat-bubble--user">
+                            ${safeText}
+                            <span class="chat-time">${getTimeNow()}</span>
+                        </div>
+                    `;
+                } else {
+                    wrapper.className = 'chat-msg';
+                    wrapper.innerHTML = `
+                        <div class="chat-bot-badge">SG</div>
+                        <div class="chat-bubble chat-bubble--bot">
+                            ${safeText}
+                            <span class="chat-time">${getTimeNow()}</span>
+                        </div>
+                    `;
+                }
+
+                chatMessages.appendChild(wrapper);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function showTypingIndicator() {
+                const el = document.createElement('div');
+                el.id = 'chat-typing-indicator';
+                el.className = 'chat-msg';
+                el.innerHTML = `
+                    <div class="chat-bot-badge">SG</div>
+                    <div class="chat-bubble chat-bubble--bot typing-dots">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                    </div>
+                `;
+                chatMessages.appendChild(el);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function removeTypingIndicator() {
+                const el = document.getElementById('chat-typing-indicator');
+                if (el) el.remove();
+            }
+
+            function getLocalFallbackReply(userText) {
+                const q = userText.toLowerCase();
+                if (q.includes('harga') || q.includes('paket') || q.includes('biaya')) {
+                    return 'Kami memiliki 3 paket utama:\n• **Starter:** Rp 4,5jt/bln\n• **Growth Scale (Favorit):** Rp 8,9jt/bln\n• **Dominance:** Rp 16,5jt/bln\nTersedia diskon **15%** untuk langganan per kuartal! Ingin kami bantu pilihkan paket sesuai kebutuhan bisnis Anda?';
+                }
+                if (q.includes('layanan') || q.includes('jasa') || q.includes('service')) {
+                    return 'SociaGrow menangani **Produksi Konten & Reels**, **Meta & TikTok Ads**, **KOL/Influencer Campaign**, hingga **Social Media Management** penuh untuk Instagram, TikTok, YouTube, dan LinkedIn.';
+                }
+                if (q.includes('konsultasi') || q.includes('audit') || q.includes('daftar') || q.includes('mulai')) {
+                    return 'Untuk menjadwalkan **konsultasi & audit akun gratis 30 menit**, Anda bisa langsung mengisi formulir di bagian Kontak atau klik tautan **Chat WhatsApp** di pojok bawah jendela ini ya! 😊';
+                }
+                if (q.includes('iklan') || q.includes('ads') || q.includes('budget')) {
+                    return 'Biaya paket adalah jasa manajemen & kreatif tim kami. Budget iklan (*Ad Spend*) dibayarkan langsung ke Meta/TikTok melalui akun klien sendiri agar 100% transparan.';
+                }
+                return 'Terima kasih atas pesan Anda! Tim SociaGrow siap membantu mengembangkan media sosial bisnis Anda. Silakan tanyakan soal **paket harga**, **layanan**, atau klik **Chat WhatsApp** di bawah untuk terhubung langsung dengan Strategist kami.';
+            }
+
+            async function fetchGeminiReply(userText) {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [...chatHistory, { role: 'user', parts: [{ text: userText }] }],
+                    systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }
+                };
+
+                const delays = [1000, 2000, 4000];
+                for (let attempt = 0; attempt <= delays.length; attempt++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
+                                await new Promise(r => setTimeout(r, delays[attempt]));
+                                continue;
+                            }
+                            throw new Error(`HTTP ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (replyText) {
+                            chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+                            chatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+                            if (chatHistory.length > 12) chatHistory.splice(0, 2);
+                            return replyText;
+                        }
+                        throw new Error('Empty response');
+                    } catch (err) {
+                        if (attempt < delays.length) {
+                            await new Promise(r => setTimeout(r, delays[attempt]));
+                            continue;
+                        }
+                        return getLocalFallbackReply(userText);
+                    }
+                }
+                return getLocalFallbackReply(userText);
+            }
+
+            async function handleUserMessage(text) {
+                const cleanText = text.trim();
+                if (!cleanText || isBotTyping) return;
+
+                isBotTyping = true;
+                if (chatSendBtn) chatSendBtn.disabled = true;
+                appendChatMessage('user', cleanText);
+                if (chatInput) chatInput.value = '';
+
+                showTypingIndicator();
+                const reply = await fetchGeminiReply(cleanText);
+                removeTypingIndicator();
+                appendChatMessage('bot', reply);
+
+                isBotTyping = false;
+                if (chatSendBtn) chatSendBtn.disabled = false;
+                if (chatInput) chatInput.focus();
+            }
+
+            if (chatToggleBtn && chatPanel) {
+                chatToggleBtn.addEventListener('click', () => setChatOpen(!isChatOpen));
+                if (closeChatBtn) closeChatBtn.addEventListener('click', () => setChatOpen(false));
+
+                chatForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    handleUserMessage(chatInput.value);
+                });
+
+                quickReplyBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const prompt = btn.getAttribute('data-prompt');
+                        if (prompt) handleUserMessage(prompt);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
